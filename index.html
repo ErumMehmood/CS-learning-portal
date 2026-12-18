@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Student | A Level Computer Science</title>
+<style>:root{--ink:#142743;--muted:#586b83;--blue:#205d9f;--sidebar:272px;--line:#dce4ee;}
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#24334b;background:#f4f7fb}.portal-sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar);display:flex;flex-direction:column;background:#142743;color:#eaf1fa;z-index:10;padding:24px 15px 16px;overflow-y:auto}.portal-sidebar a{color:inherit;text-decoration:none}.brand{display:flex;align-items:center;gap:12px;font-weight:700;line-height:1.35;padding:0 5px 25px}.brand-mark{background:#407dba;color:white;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;flex:none;font-weight:800}.brand small,.session small{display:block;font-size:13px;font-weight:400;color:#aec3db}.portal-nav{display:block!important}.portal-nav ol{list-style:none;padding:0;margin:0}.portal-nav li{margin:3px 0}.home-link{display:block;padding:11px 12px;border-radius:8px;font-weight:600}.nav-label{font-size:12px;font-weight:700;letter-spacing:.11em;color:#a6b9d0;margin:24px 12px 8px}.session{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;line-height:1.35;min-height:51px;font-size:15px}
+summary{cursor:pointer;font-weight:650;padding:12px}details{margin-bottom:10px}
+.session{margin-left:15px;padding-left:22px;color:#c6d8ed!important;min-height:43px}
+.session:hover,.selected{background:#285589;color:white!important}
+main{margin-left:272px;padding:5vw;max-width:1240px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+label,.tag{color:#205d9f;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+h1,h2,h3{line-height:1.25;color:#142743;margin:10px 0}
+h1{font-size:clamp(28px,4vw,44px);letter-spacing:-.04em}
+article{background:white;border:1px solid #dce4ee;border-radius:16px;padding:clamp(18px,3vw,34px);margin-top:20px}
+p{margin:9px 0;color:#485e76}button,.btn{font:600 14px system-ui;border:0;cursor:pointer;color:white;background:#205d9f;padding:12px 16px;border-radius:8px;text-decoration:none;display:inline-block}
+button{background:white;color:#205d9f;border:1px solid #cedbea}
+.row{display:flex;gap:18px;padding:18px 0;border-bottom:1px solid #e6edf4}
+.row:last-child{border:0;padding-bottom:0}
+time{background:#eaf3ff;color:#205d9f;border-radius:10px;text-align:center;line-height:1.25;padding:10px;align-self:flex-start;font-size:13px;min-width:58px}
+time b{display:block;font-size:22px}h3{margin:0}
+aside footer{margin-top:auto;padding:20px 10px;color:#aec3db;font-size:14px}
+.note{background:#e5f4f1;border-color:#c9e6df}.note .tag{color:#17685d}
+.btn{margin-top:18px}
+@media(max-width:760px){.portal-sidebar{position:static;width:100%;padding:15px}.brand{padding-bottom:6px}aside footer,.nav-label{display:none}main{margin:0;padding:20px}details{margin:0}header{flex-wrap:wrap}}
+@media print{.portal-sidebar,button,.btn{display:none}main{margin:0;padding:0}article{break-inside:avoid}}
+@media print{article{break-inside:auto}.row{break-inside:avoid}body{font-size:12px}article{padding:10px}.row{padding:8px 0}}</style>
+<aside class="portal-sidebar">
+<a class="brand" href="#"><span class="brand-mark">EM</span><span>Computer Science<small>Dr. Erum Mehmood</small></span></a>
+<nav class="portal-nav"><div class="nav-label">Student'S WORKSPACE</div>
+<details open><summary>Progress</summary><div id="progress"></div></details>
+<details open><summary>Homework (HWs)</summary><div id="hw"></div></details></nav>
+<footer>Student · A Level<br>Computer Science</footer></aside>
+<main id="view"></main>
+<script>
+// Add another month by copying the object below and changing its key and content.
+const months = {
+  "2026-10": {
+    "title": "28 September–19 October 2026",
+    "lessons": [
+      [
+        "28",
+        "Sep",
+        "Hardware and CPU cycles",
+        "Covered the fetch–decode–execute cycle and hardware concepts."
+      ],
+      [
+        "5",
+        "Oct",
+        "Parallel processing",
+        "Studied parallel processing and practised serial and parallel execution-time calculations. A worksheet was assigned for homework."
+      ],
+      [
+        "12",
+        "Oct",
+        "Counting in LMC",
+        "His homework attempt was good, and we reviewed the corrections together. He practised LMC assembly programs to display numbers from 10 to 0 and from 1 to 10. Further homework was assigned."
+      ],
+      [
+        "19",
+        "Oct",
+        "Conditions and loops",
+        "He completed both homework questions correctly. He practised conditional logic and multiplication using repeated addition, subtraction and loops in LMC. His next homework was to find the smaller of two numbers and display it after adding 1."
+      ]
+    ],
+    "overview": "Student is making steady progress, with improved homework accuracy as he moves from computer hardware concepts to programming logic.",
+    "next": "Encourage him to practise LMC programs regularly.",
+    "files": [],
+    "label": "Month 1"
+  },
+  "2026-11": {
+    "title": "26 October–16 November 2026",
+    "lessons": [
+      [
+        "26",
+        "Oct",
+        "Binary fractions",
+        "Practised converting decimal fractions to binary and back, including negative values in fixed-point binary. Homework covered LMC and floating-point conversions, with normalised floating point planned next."
+      ],
+      [
+        "2",
+        "Nov",
+        "Visual Basic: decisions and loops",
+        "Completed the previous homework correctly. Practised finding the larger number using If…Else and generating a times table using a For loop in Visual Basic. Homework covered mantissa–exponent representation and LMC."
+      ],
+      [
+        "9",
+        "Nov",
+        "Database connections",
+        "Completed the previous homework correctly. Connected Visual Basic to a database, tested the connection, inserted a gas bill record and retrieved its automatically generated ID. A library database application was assigned for homework."
+      ],
+      [
+        "16",
+        "Nov",
+        "Finding and updating books",
+        "His homework was correct and impressive. Practised searching for a book by its ID and updating an existing record in Visual Basic."
+      ]
+    ],
+    "overview": "Student is making steady progress, completing homework accurately and applying his programming skills to practical database applications.",
+    "next": "Practise searching for a book by ID and displaying a helpful message if the book is missing.",
+    "files": [],
+    "label": "Month 2"
+  },
+  "2026-12": {
+    "title": "23 November–14 December 2026",
+    "overview": "Student completed his SQL homework correctly and earned good marks in data representation, SQL and LMC assembly in his class quiz. Entity–relationship diagrams (ERDs) were the one area where he needed more practice. We will focus on them in the next lessons.",
+    "lessons": [
+      [
+        "23",
+        "Nov",
+        "Searching and updating records",
+        "Student practised updating a book by ID in Visual Basic and displaying a message in a separate label when no book was found. He explored how a ListBox can show multiple students with the same surname. For homework, he was asked to adapt the search code for the Books table in his library database."
+      ],
+      [
+        "30",
+        "Nov",
+        "Signed binary and SQL queries",
+        "Student converted signed binary numbers to decimal using sign and magnitude and two’s complement. He practised left and right shifts and multiplication using left shifts. In SQL, he used SELECT, WHERE, JOIN, GROUP BY and ORDER BY with COUNT, AVG and MIN. Homework focused on subqueries."
+      ],
+      [
+        "7",
+        "Dec",
+        "Writing queries and predicting results",
+        "Student practised joins, grouping, sorting and subqueries. For homework, he was asked to complete Exercise 7 from part (i) onwards and draw each query’s output on paper."
+      ],
+      [
+        "14",
+        "Dec",
+        "Tracing queries and modelling relationships",
+        "Student completed the homework correctly. We traced query execution using intermediate tables to show how GROUP BY works. He practised creating tables with foreign keys and inserting records, then revised ERD concepts. His homework was to draw an ERD."
+      ]
+    ],
+    "next": "Encourage Student to draw an ERD for his library database and explain how the primary and foreign keys connect the tables.",
+    "files": [
+      [
+        "Forestry database",
+        "SQL practice • 6 questions • 20 marks",
+        "forestry.html"
+      ]
+    ],
+    "label": "Month 3"
+  }
+};
+for(const section of ['progress','hw']){
+ document.getElementById(section).innerHTML=Object.entries(months).filter(([,m])=>section==='progress'||m.files.length).map(([key,m])=>
+ '<a class="session" href="#'+section+'/'+key+'">'+(section==='hw'?'December 2026':'<span>'+m.label+'<small>'+m.title+'</small></span>')+'</a>').join('');
+}
+function render(){
+ let [section,key]=location.hash.slice(1).split('/');
+ if(!Object.hasOwn(months,key))key='2026-12';
+ const homework=section==='hw', m=months[key];
+ section=homework?'hw':'progress';
+ document.querySelectorAll('.session').forEach(a=>{
+  const active=a.hash==='#'+section+'/'+key;
+  a.classList.toggle('selected',active);
+  if(active){a.setAttribute('aria-current','page');a.closest('details').open=true}
+  else a.removeAttribute('aria-current');
+ });
+ document.getElementById('view').innerHTML=`
+ <header><label>Student &nbsp; / &nbsp; ${homework?'Homework':'Progress · '+m.label}</label><button onclick="print()">Print / Save PDF</button></header>
+ <h1>${homework?'December 2026':m.title}</h1>
+ ${homework?m.files.map(([name,desc,url])=>`<article><h2>${name}</h2><p>${desc}</p><a class="btn" href="${url}">Open worksheet ↗</a> <a class="btn" download href="${url}">Download file</a></article>`).join('')||'<p>No homework posted yet.</p>':
+ `<p>${m.overview}</p>
+ <article><h2>Session notes</h2>${m.lessons.map(([day,mon,title,text])=>`<div class="row"><time><b>${day}</b>${mon}</time><div><h3>${title}</h3><p>${text}</p></div></div>`).join('')}</article>
+ <article class="note"><span class="tag">Next step</span><p>${m.next}</p></article>`}
+ <a class="btn" href="#${homework?'progress':'hw'}/${m.files.length?key:'2026-12'}">${homework?'View progress':'December homework'} →</a>`;
+ window.scrollTo(0,0);
+}
+onhashchange=render;render();
+</script></html>

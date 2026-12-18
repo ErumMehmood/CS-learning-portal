@@ -1,0 +1,1 @@
+Keep both HTML files together. Open index.html. Edit the months object in index.html for progress updates. Each lesson contains day, month abbreviation, heading and feedback.
